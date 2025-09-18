@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="egovframework.example.worktime.service.impl.WorktimeMapper">
+
+    <!-- 출근 기록 -->
+    <insert id="insertCheckIn" parameterType="int">
+        INSERT INTO worktime (member_id, work_date, check_in)
+        VALUES (#{memberId}, CURDATE(), NOW())
+    </insert>
+
+    <!-- 퇴근 기록 -->
+    <update id="updateCheckOut" parameterType="int">
+        UPDATE worktime
+        SET check_out = NOW(),
+            total_time = TIMEDIFF(NOW(), check_in)
+        WHERE member_id = #{memberId}
+          AND work_date = CURDATE()
+    </update>
+
+    <!-- 상태 플래그 추가 -->
+    <insert id="insertFlag">
+        INSERT INTO worktime_flags (worktime_id, flag_type)
+        VALUES (#{worktimeId}, #{flagType})
+    </insert>
+
+    <!-- 오늘 근무 현황 (flags 포함) -->
+    <select id="selectTodayWorktime" parameterType="int" resultMap="WorktimeWithFlagsMap">
+        SELECT
+            w.id,
+            w.member_id   AS memberId,
+            w.work_date   AS workDate,
+            w.check_in    AS checkIn,
+            w.check_out   AS checkOut,
+            w.total_time  AS totalTime,
+            f.flag_type   AS flagType
+        FROM worktime w
+        LEFT JOIN worktime_flags f ON w.id = f.worktime_id
+        WHERE w.member_id = #{memberId}
+          AND w.work_date = CURDATE()
+    </select>
+
+    <!-- 근태 이력 목록 (페이징 포함, flags 포함) -->
+    <select id="selectWorktimeList" parameterType="egovframework.example.worktime.service.WorktimeVO"
+            resultMap="WorktimeWithFlagsMap">
+        SELECT
+            w.id,
+            w.member_id   AS memberId,
+            w.work_date   AS workDate,
+            w.check_in    AS checkIn,
+            w.check_out   AS checkOut,
+            w.total_time  AS totalTime,
+            f.flag_type   AS flagType
+        FROM worktime w
+        LEFT JOIN worktime_flags f ON w.id = f.worktime_id
+        WHERE w.member_id = #{memberId}
+        ORDER BY w.work_date DESC
+        LIMIT #{recordCountPerPage} OFFSET #{firstIndex}
+    </select>
+
+    <!-- 근태 이력 총 건수 -->
+    <select id="selectWorktimeListCnt" parameterType="int" resultType="int">
+        SELECT COUNT(*)
+        FROM worktime
+        WHERE member_id = #{memberId}
+    </select>
+
+    <!-- resultMap: flags 리스트 매핑 -->
+    <resultMap id="WorktimeWithFlagsMap" type="egovframework.example.worktime.service.WorktimeVO">
+        <id property="id" column="id"/>
+        <result property="memberId" column="memberId"/>
+        <result property="workDate" column="workDate"/>
+        <result property="checkIn" column="checkIn"/>
+        <result property="checkOut" column="checkOut"/>
+        <result property="totalTime" column="totalTime"/>
+        <collection property="flags" ofType="string">
+            <result column="flagType"/>
+        </collection>
+    </resultMap>
+    
+    <select id="selectMonthlyReport" parameterType="int" 
+        resultType="egovframework.example.worktime.service.WorktimeReportVO">
+	    SELECT 
+	        member_id      AS memberId,
+	        DATE_FORMAT(work_date, '%Y-%m') AS period,
+	        SEC_TO_TIME(SUM(TIME_TO_SEC(total_time))) AS totalWorkTime,
+	        ROUND(AVG(TIME_TO_SEC(total_time))/3600, 2) AS avgHours,
+	        SUM(CASE WHEN check_in &gt; '09:00:00' THEN 1 ELSE 0 END) AS lateCount,
+	        SUM(CASE WHEN check_out &lt; '18:00:00' THEN 1 ELSE 0 END) AS earlyLeaveCount
+	    FROM worktime
+	    WHERE member_id = #{memberId}
+	    GROUP BY member_id, DATE_FORMAT(work_date, '%Y-%m')
+	    ORDER BY period DESC
+	</select>
+	
+	<!-- 주간 리포트 -->
+	<select id="selectWeeklyReport" parameterType="int" 
+	        resultType="egovframework.example.worktime.service.WorktimeReportVO">
+	    SELECT 
+	        member_id      AS memberId,
+	        YEARWEEK(work_date, 1) AS period,   -- ISO 주차 (예: 202537)
+	        SEC_TO_TIME(SUM(TIME_TO_SEC(total_time))) AS totalWorkTime,
+	        ROUND(AVG(TIME_TO_SEC(total_time))/3600, 2) AS avgHours,
+	        SUM(CASE WHEN check_in &gt; '09:00:00' THEN 1 ELSE 0 END) AS lateCount,
+	        SUM(CASE WHEN check_out &lt; '18:00:00' THEN 1 ELSE 0 END) AS earlyLeaveCount
+	    FROM worktime
+	    WHERE member_id = #{memberId}
+	    GROUP BY member_id, YEARWEEK(work_date, 1)
+	    ORDER BY period DESC
+	</select>
+	    
+
+</mapper>
