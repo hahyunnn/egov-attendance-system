@@ -1,68 +1,82 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 
-<jsp:include page="/WEB-INF/jsp/egovframework/example/layout/header.jsp"/>
+<jsp:include page="/WEB-INF/jsp/egovframework/example/layout/header.jsp" />
 
 <div class="d-flex justify-content-center mt-5">
-  <div class="card shadow-sm p-4" 
-       style="width:400px; border-radius:1rem;">
-    <h3 class="mb-4 fw-bold text-center">회원가입</h3>
-    <form method="post" action="<c:url value='/member/register.do'/>" onsubmit="return validatePassword();">
-      
-      <!-- 이름 -->
-      <div class="mb-3">
-        <label for="name" class="form-label">이름</label>
-        <input type="text" class="form-control" id="name" name="name" required>
-      </div>
+	<div class="card shadow-sm p-4"
+		style="width: 400px; border-radius: 1rem;">
+		<h3 class="mb-4 fw-bold text-center">회원가입</h3>
+		<form method="post" action="<c:url value='/member/register.do'/>"
+			onsubmit="return validatePassword();">
 
-      <!-- 아이디 -->
-      <div class="mb-3">
-        <label for="loginId" class="form-label">아이디</label>
-        <input type="text" class="form-control" id="loginId" name="loginId" required>
-      </div>
+			<!-- 이름 -->
+			<div class="mb-3">
+				<label for="name" class="form-label">이름</label> <input type="text"
+					class="form-control" id="name" name="name" required>
+			</div>
 
-      <!-- 비밀번호 -->
-      <div class="mb-3">
-        <label for="password" class="form-label">비밀번호</label>
-        <input type="password" class="form-control" id="password" name="password" required>
-      </div>
+			<!-- 아이디 -->
+			<div class="mb-3">
+				<label for="loginId" class="form-label">아이디</label> <input
+					type="text" class="form-control" id="loginId" name="loginId"
+					required>
+			</div>
 
-      <!-- 비밀번호 확인 -->
-      <div class="mb-3">
-        <label for="confirmPassword" class="form-label">비밀번호 확인</label>
-        <input type="password" class="form-control" id="confirmPassword" required>
-        <div class="form-text text-danger d-none" id="passwordError">비밀번호가 일치하지 않습니다.</div>
-      </div>
+			<!-- 비밀번호 -->
+			<div class="mb-3">
+				<label for="password" class="form-label">비밀번호</label> <input
+					type="password" class="form-control" id="password" name="password"
+					required>
+			</div>
 
-      <!-- 부서/소속 -->
-      <div class="mb-3">
-        <label for="unit" class="form-label">부서/소속</label>
-        <input type="text" class="form-control" id="unit" name="unit">
-      </div>
+			<!-- 비밀번호 확인 -->
+			<div class="mb-3">
+				<label for="confirmPassword" class="form-label">비밀번호 확인</label> <input
+					type="password" class="form-control" id="confirmPassword" required>
+				<div class="form-text text-danger d-none" id="passwordError">비밀번호가
+					일치하지 않습니다.</div>
+			</div>
 
-      <!-- 직급 -->
-      <div class="mb-3">
-        <label for="positionName" class="form-label">직급</label>
-        <input type="text" class="form-control" id="positionName" name="positionName">
-      </div>
+			<!-- 부서/소속 -->
+			<div class="mb-3">
+				<label for="department" class="form-label">부서/소속</label> <select
+					id="department" name="department" class="form-select" required>
+					<option value="">선택하세요</option>
+					<option value="인사부">인사부</option>
+					<option value="IT부서">IT부서</option>
+					<option value="영업부">영업부</option>
+				</select>
+			</div>
 
-      <!-- 입사일 -->
-      <div class="mb-3">
-        <label for="hireDate" class="form-label">입사일</label>
-        <input type="date" class="form-control" id="hireDate" name="hireDate">
-      </div>
+			<!-- 직급 -->
+			<div class="mb-3">
+				<label for="position" class="form-label">직급</label> <select
+					id="position" name="position" class="form-select" required>
+					<option value="">선택하세요</option>
+					<option value="사원">사원</option>
+					<option value="대리">대리</option>
+					<option value="과장">과장</option>
+				</select>
+			</div>
 
-      <!-- 가입 버튼 -->
-      <button type="submit" class="btn btn-primary w-100">가입하기</button>
-    </form>
+			<!-- 입사일 -->
+			<div class="mb-3">
+				<label for="hireDate" class="form-label">입사일</label> <input
+					type="date" class="form-control" id="hireDate" name="hireDate">
+			</div>
 
-    <div class="text-center mt-3">
-      <a href="<c:url value='/member/login.do'/>">이미 계정이 있으신가요? 로그인</a>
-    </div>
-  </div>
+			<!-- 가입 버튼 -->
+			<button type="submit" class="btn btn-primary w-100">가입하기</button>
+		</form>
+
+		<div class="text-center mt-3">
+			<a href="<c:url value='/member/login.do'/>">이미 계정이 있으신가요? 로그인</a>
+		</div>
+	</div>
 </div>
 
-<jsp:include page="/WEB-INF/jsp/egovframework/example/layout/footer.jsp"/>
+<jsp:include page="/WEB-INF/jsp/egovframework/example/layout/footer.jsp" />
 
 <script>
   function validatePassword() {

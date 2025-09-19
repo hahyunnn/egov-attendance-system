@@ -126,8 +126,10 @@
                 <li class="nav-item">
                     <a class="nav-link" href="<c:url value='/member/register.do'/>">회원가입</a>
                 </li>
+                
             </c:otherwise>
         </c:choose>
+        <hr>
         <li class="nav-item">
             <a class="nav-link" href="<c:url value='/worktime/status.do'/>">출근관리</a>
         </li>
