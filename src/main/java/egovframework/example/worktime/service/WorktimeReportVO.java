@@ -15,4 +15,7 @@ public class WorktimeReportVO {
     private double avgHours;      // 평균 근무시간 (시간 단위, 예: 7.5)
     private int lateCount;        // 지각 횟수
     private int earlyLeaveCount;  // 조퇴 횟수
+    
+    private int workDays;   // 총 근무일수
+    private int leaveDays;  // 사용 연차
 }

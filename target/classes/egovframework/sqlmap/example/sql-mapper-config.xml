@@ -8,5 +8,6 @@
 		<typeAlias alias="sampleVO" type="egovframework.example.sample.service.SampleVO"/>
 		<typeAlias alias="memberVO" type="egovframework.example.member.service.MemberVO"/>
 		<typeAlias alias="worktimeVO" type="egovframework.example.worktime.service.WorktimeVO"/>
+		<typeAlias alias="noticeVO" type="egovframework.example.notice.service.NoticeVO"/>
     </typeAliases>
 </configuration>

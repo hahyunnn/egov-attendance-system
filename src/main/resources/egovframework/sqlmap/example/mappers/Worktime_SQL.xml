@@ -80,36 +80,36 @@
         </collection>
     </resultMap>
     
+    <!-- 월간 리포트 -->
     <select id="selectMonthlyReport" parameterType="int" 
-        resultType="egovframework.example.worktime.service.WorktimeReportVO">
+	        resultType="egovframework.example.worktime.service.WorktimeReportVO">
 	    SELECT 
 	        member_id      AS memberId,
 	        DATE_FORMAT(work_date, '%Y-%m') AS period,
 	        SEC_TO_TIME(SUM(TIME_TO_SEC(total_time))) AS totalWorkTime,
 	        ROUND(AVG(TIME_TO_SEC(total_time))/3600, 2) AS avgHours,
-	        SUM(CASE WHEN check_in &gt; '09:00:00' THEN 1 ELSE 0 END) AS lateCount,
-	        SUM(CASE WHEN check_out &lt; '18:00:00' THEN 1 ELSE 0 END) AS earlyLeaveCount
+	        SUM(CASE WHEN TIME(check_in) <![CDATA[ > ]]> '09:00:00' THEN 1 ELSE 0 END) AS lateCount,
+	        SUM(CASE WHEN TIME(check_out) <![CDATA[ < ]]> '18:00:00' THEN 1 ELSE 0 END) AS earlyLeaveCount
 	    FROM worktime
 	    WHERE member_id = #{memberId}
 	    GROUP BY member_id, DATE_FORMAT(work_date, '%Y-%m')
 	    ORDER BY period DESC
 	</select>
-	
+    
 	<!-- 주간 리포트 -->
 	<select id="selectWeeklyReport" parameterType="int" 
 	        resultType="egovframework.example.worktime.service.WorktimeReportVO">
 	    SELECT 
 	        member_id      AS memberId,
-	        YEARWEEK(work_date, 1) AS period,   -- ISO 주차 (예: 202537)
+	        YEARWEEK(work_date, 1) AS period,
 	        SEC_TO_TIME(SUM(TIME_TO_SEC(total_time))) AS totalWorkTime,
 	        ROUND(AVG(TIME_TO_SEC(total_time))/3600, 2) AS avgHours,
-	        SUM(CASE WHEN check_in &gt; '09:00:00' THEN 1 ELSE 0 END) AS lateCount,
-	        SUM(CASE WHEN check_out &lt; '18:00:00' THEN 1 ELSE 0 END) AS earlyLeaveCount
+	        SUM(CASE WHEN TIME(check_in) <![CDATA[ > ]]> '09:00:00' THEN 1 ELSE 0 END) AS lateCount,
+	        SUM(CASE WHEN TIME(check_out) <![CDATA[ < ]]> '18:00:00' THEN 1 ELSE 0 END) AS earlyLeaveCount
 	    FROM worktime
 	    WHERE member_id = #{memberId}
 	    GROUP BY member_id, YEARWEEK(work_date, 1)
 	    ORDER BY period DESC
 	</select>
-	    
-
+            
 </mapper>

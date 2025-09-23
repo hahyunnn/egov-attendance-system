@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="egovframework.example.notice.service.impl.NoticeMapper">
+
+    <!-- 공지사항 목록 -->
+    <select id="selectNoticeList" resultType="egovframework.example.notice.service.NoticeVO">
+        SELECT notice_id AS noticeId,
+               title,
+               content,
+               view_count AS viewCount,
+               writer,
+               created_at AS createdAt,
+               updated_at AS updatedAt
+        FROM notice
+        ORDER BY notice_id DESC
+    </select>
+
+    <!-- 공지사항 상세 -->
+    <select id="selectNoticeDetail" parameterType="int" resultType="egovframework.example.notice.service.NoticeVO">
+        SELECT notice_id AS noticeId,
+               title,
+               content,
+               view_count AS viewCount,
+               writer,
+               created_at AS createdAt,
+               updated_at AS updatedAt
+        FROM notice
+        WHERE notice_id = #{noticeId}
+    </select>
+
+    <!-- 첨부파일 목록 -->
+    <select id="selectAttachments" parameterType="int" resultType="egovframework.example.notice.service.NoticeAttachmentVO">
+        SELECT notice_id AS noticeId,
+               seq,
+               original_name AS originalName,
+               stored_name AS storedName,
+               file_path AS filePath,
+               file_size AS fileSize,
+               uploader,
+               uploaded_at AS uploadedAt
+        FROM notice_attachment
+        WHERE notice_id = #{noticeId}
+        ORDER BY seq
+    </select>
+
+    <!-- 공지사항 등록 -->
+    <insert id="insertNotice" parameterType="egovframework.example.notice.service.NoticeVO" useGeneratedKeys="true" keyProperty="noticeId">
+        INSERT INTO notice (title, content, writer)
+        VALUES (#{title}, #{content}, #{writer})
+    </insert>
+
+    <!-- 첨부파일 등록 -->
+    <insert id="insertAttachment" parameterType="egovframework.example.notice.service.NoticeAttachmentVO">
+        INSERT INTO notice_attachment (notice_id, seq, original_name, stored_name, file_path, file_size, uploader)
+        VALUES (#{noticeId}, #{seq}, #{originalName}, #{storedName}, #{filePath}, #{fileSize}, #{uploader})
+    </insert>
+
+    <!-- 조회수 증가 -->
+    <update id="updateViewCount" parameterType="int">
+        UPDATE notice
+        SET view_count = view_count + 1
+        WHERE notice_id = #{noticeId}
+    </update>
+    
+    <!-- 공지사항 수정 -->
+    <update id="updateNotice" parameterType="egovframework.example.notice.service.NoticeVO">
+        UPDATE notice
+        SET title = #{title},
+            content = #{content},
+            writer = #{writer},
+            updated_at = NOW()
+        WHERE notice_id = #{noticeId}
+    </update>
+    
+    <!-- 첨부파일 단건 조회 -->
+	<select id="selectSingleAttachment" parameterType="egovframework.example.notice.service.NoticeAttachmentVO"
+	        resultType="egovframework.example.notice.service.NoticeAttachmentVO">
+	    SELECT notice_id AS noticeId,
+	           seq,
+	           original_name AS originalName,
+	           stored_name AS storedName,
+	           file_path AS filePath,
+	           file_size AS fileSize,
+	           uploader,
+	           uploaded_at AS uploadedAt
+	    FROM notice_attachment
+	    WHERE notice_id = #{noticeId}
+	      AND seq = #{seq}
+	</select>
+	
+	<!-- 첨부파일 삭제 -->
+	<delete id="deleteAttachment" parameterType="egovframework.example.notice.service.NoticeAttachmentVO">
+	    DELETE FROM notice_attachment
+	    WHERE notice_id = #{noticeId}
+	      AND seq = #{seq}
+	</delete>
+    
+    <delete id="deleteNotice" parameterType="int">
+	    DELETE FROM notice
+	    WHERE notice_id = #{noticeId}
+	</delete>
+    
+    <select id="selectRecentNotices" parameterType="int"
+        resultType="egovframework.example.notice.service.NoticeVO">
+	    SELECT notice_id AS noticeId,
+	           title,
+	           created_at AS createdAt
+	    FROM notice
+	    ORDER BY created_at DESC
+	    LIMIT #{limit}
+	</select>
+    
+
+</mapper>

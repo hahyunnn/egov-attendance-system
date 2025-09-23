@@ -30,7 +30,7 @@
   <div class="row g-4">
 
     <!-- 왼쪽: 오늘 근태 현황 -->
-    <div class="col-md-4">
+    <div class="col-12 col-lg-4">
       <div class="card shadow-sm p-4" style="border-radius:1rem;">
         <h4 class="mb-3 fw-bold text-center">오늘 근태 현황</h4>
 
@@ -90,7 +90,7 @@
     </div>
 
     <!-- 오른쪽: 근태 이력 목록 -->
-    <div class="col-md-8">
+    <div class="col-12 col-lg-8">
       <div class="card shadow-sm p-4" style="border-radius:1rem;">
         <h4 class="mb-3 fw-bold">근태 이력</h4>
 

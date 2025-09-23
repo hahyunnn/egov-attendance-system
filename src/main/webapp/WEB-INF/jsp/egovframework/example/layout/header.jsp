@@ -5,6 +5,7 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <title><c:out value="${pageTitle != null ? pageTitle : 'Attendance System'}"/></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
@@ -58,6 +59,21 @@
         .navbar-toggler-icon {
             background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='%23001f4d' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
         }
+        /* 작은 화면에서 카드 중앙 정렬 + 최대 너비 지정.
+		   큰 화면(lg 이상)에서는 컬럼 너비를 채우도록 max-width 해제 */
+		.card-centered {
+		  max-width: 760px;
+		  margin-left: auto;
+		  margin-right: auto;
+		  width: 100%;
+		}
+		@media (min-width: 992px) {
+		  .card-centered {
+		    max-width: none;
+		    margin: 0;
+		    width: 100%;
+		  }
+		}
     </style>
 </head>
 <body>
@@ -92,7 +108,6 @@
     <div class="container-fluid">
         <ul class="navbar-nav justify-content-around w-100 mb-2 mb-lg-0">
             <li class="nav-item"><a class="nav-link" href="<c:url value='/worktime/status.do'/>">출근관리</a></li>
-            <li class="nav-item"><a class="nav-link" href="<c:url value='/board/list.do'/>">게시판</a></li>
             <li class="nav-item"><a class="nav-link" href="<c:url value='/notice/list.do'/>">공지사항</a></li>
             <li class="nav-item"><a class="nav-link" href="<c:url value='/mypage.do'/>">마이페이지</a></li>
             <c:if test="${not empty sessionScope.loginUser and sessionScope.loginUser.role eq 'ADMIN'}">
@@ -132,9 +147,6 @@
         <hr>
         <li class="nav-item">
             <a class="nav-link" href="<c:url value='/worktime/status.do'/>">출근관리</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" href="<c:url value='/board/list.do'/>">게시판</a>
         </li>
         <li class="nav-item">
             <a class="nav-link" href="<c:url value='/notice/list.do'/>">공지사항</a>

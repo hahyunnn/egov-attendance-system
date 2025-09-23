@@ -17,7 +17,7 @@
     <!-- 로그인 아이디로 회원 조회 -->
     <select id="selectMemberByLoginId"
             parameterType="string"
-            resultType="memberVO">
+            resultType="egovframework.example.member.service.MemberVO">
         SELECT
             member_id    AS memberId,
             login_id     AS loginId,

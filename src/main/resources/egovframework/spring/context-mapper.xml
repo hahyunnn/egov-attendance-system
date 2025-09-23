@@ -13,7 +13,8 @@
  	<bean class="org.egovframe.rte.psl.dataaccess.mapper.MapperConfigurer">
 		<property name="basePackage" value="egovframework.example.sample.service.impl,
 		egovframework.example.member.service.impl,
-		egovframework.example.worktime.service.impl" />
+		egovframework.example.worktime.service.impl,
+		egovframework.example.notice.service.impl" />
 	</bean>
     
 </beans>
