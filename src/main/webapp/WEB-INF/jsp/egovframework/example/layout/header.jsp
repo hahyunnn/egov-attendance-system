@@ -109,9 +109,9 @@
         <ul class="navbar-nav justify-content-around w-100 mb-2 mb-lg-0">
             <li class="nav-item"><a class="nav-link" href="<c:url value='/worktime/status.do'/>">출근관리</a></li>
             <li class="nav-item"><a class="nav-link" href="<c:url value='/notice/list.do'/>">공지사항</a></li>
-            <li class="nav-item"><a class="nav-link" href="<c:url value='/mypage.do'/>">마이페이지</a></li>
+            <li class="nav-item"><a class="nav-link" href="<c:url value='/member/mypage.do'/>">마이페이지</a></li>
             <c:if test="${not empty sessionScope.loginUser and sessionScope.loginUser.role eq 'ADMIN'}">
-                <li class="nav-item"><a class="nav-link" href="<c:url value='/member/manage.do'/>">회원관리</a></li>
+                <li class="nav-item"><a class="nav-link" href="<c:url value='/member/admin/list.do'/>">회원관리</a></li>
             </c:if>
         </ul>
     </div>
@@ -152,11 +152,11 @@
             <a class="nav-link" href="<c:url value='/notice/list.do'/>">공지사항</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" href="<c:url value='/mypage.do'/>">마이페이지</a>
+            <a class="nav-link" href="<c:url value='/member/mypage.do'/>">마이페이지</a>
         </li>
         <c:if test="${not empty sessionScope.loginUser and sessionScope.loginUser.role eq 'ADMIN'}">
             <li class="nav-item">
-                <a class="nav-link" href="<c:url value='/member/manage.do'/>">회원관리</a>
+                <a class="nav-link" href="<c:url value='/member/admin/list.do'/>">회원관리</a>
             </li>
         </c:if>
     </ul>

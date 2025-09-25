@@ -72,20 +72,22 @@
         </div>
 
         <!-- 출근 버튼 -->
-        <form method="post" action="<c:url value='/worktime/checkIn.do'/>" class="d-grid gap-2 mb-2">
-          <button type="submit" class="btn btn-success"
-                  <c:if test="${not empty today.checkIn}">disabled</c:if>>
-            출근하기
-          </button>
-        </form>
-
-        <!-- 퇴근 버튼 -->
-        <form method="post" action="<c:url value='/worktime/checkOut.do'/>" class="d-grid gap-2">
-          <button type="submit" class="btn btn-danger"
-                  <c:if test="${empty today.checkIn or not empty today.checkOut}">disabled</c:if>>
-            퇴근하기
-          </button>
-        </form>
+		<form method="post" action="<c:url value='/worktime/checkIn.do'/>" class="d-grid gap-2 mb-2">
+		  <input type="hidden" name="redirectPage" value="status"/>
+		  <button type="submit" class="btn btn-success"
+		          <c:if test="${not empty today.checkIn}">disabled</c:if>>
+		    출근하기
+		  </button>
+		</form>
+		
+		<!-- 퇴근 버튼 -->
+		<form method="post" action="<c:url value='/worktime/checkOut.do'/>" class="d-grid gap-2">
+		  <input type="hidden" name="redirectPage" value="status"/>
+		  <button type="submit" class="btn btn-danger"
+		          <c:if test="${empty today.checkIn or not empty today.checkOut}">disabled</c:if>>
+		    퇴근하기
+		  </button>
+		</form>
       </div>
     </div>
 

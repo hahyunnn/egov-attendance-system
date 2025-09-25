@@ -38,7 +38,7 @@
             <h5 class="fw-bold mb-3">오늘 근태 현황</h5>
             <p>안녕하세요, <c:out value="${sessionScope.loginUser.name}"/> 님!</p>
             <p class="text-muted">
-              오늘 날짜: <%= new java.text.SimpleDateFormat("yyyy-MM-dd").format(new java.util.Date()) %>
+              오늘 날짜: <%= new java.text.SimpleDateFormat("yyyy년 MM월 dd일").format(new java.util.Date()) %>
             </p>
             <p>
               출근: <strong><c:out value="${today.checkIn}" default="-" /></strong><br>
@@ -71,19 +71,23 @@
 
             <!-- 출근 / 퇴근 버튼 -->
             <div class="d-flex justify-content-center gap-3 mt-3">
-              <form method="post" action="<c:url value='/worktime/checkIn.do'/>">
-                <button type="submit" class="btn btn-success"
-                        <c:if test="${not empty today.checkIn}">disabled</c:if>>
-                  <i class="bi bi-box-arrow-in-right"></i> 출근
-                </button>
-              </form>
-
-              <form method="post" action="<c:url value='/worktime/checkOut.do'/>">
-                <button type="submit" class="btn btn-danger"
-                        <c:if test="${empty today.checkIn or not empty today.checkOut}">disabled</c:if>>
-                  <i class="bi bi-box-arrow-right"></i> 퇴근
-                </button>
-              </form>
+              <!-- 출근 버튼 -->
+				<form method="post" action="<c:url value='/worktime/checkIn.do'/>">
+				  <input type="hidden" name="redirectPage" value="home"/>
+				  <button type="submit" class="btn btn-success"
+				          <c:if test="${not empty today.checkIn}">disabled</c:if>>
+				    <i class="bi bi-box-arrow-in-right"></i> 출근
+				  </button>
+				</form>
+				
+				<!-- 퇴근 버튼 -->
+				<form method="post" action="<c:url value='/worktime/checkOut.do'/>">
+				  <input type="hidden" name="redirectPage" value="home"/>
+				  <button type="submit" class="btn btn-danger"
+				          <c:if test="${empty today.checkIn or not empty today.checkOut}">disabled</c:if>>
+				    <i class="bi bi-box-arrow-right"></i> 퇴근
+				  </button>
+				</form>
             </div>
           </div>
         </div>
@@ -133,7 +137,7 @@
                     ${notice.title}
                   </a>
                   <small class="text-muted">
-                    (<fmt:formatDate value="${notice.createdAt}" pattern="yyyy-MM-dd"/>)
+                    (<fmt:formatDate value="${notice.createdAt}" pattern="yyyy년 MM월 dd일"/>)
                   </small>
                 </li>
               </c:forEach>

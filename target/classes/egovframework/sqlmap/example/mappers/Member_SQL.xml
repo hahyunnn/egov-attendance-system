@@ -6,7 +6,7 @@
 <mapper namespace="egovframework.example.member.service.impl.MemberMapper">
 
     <!-- 회원가입 -->
-    <insert id="insertMember" parameterType="memberVO">
+    <insert id="insertMember" parameterType="egovframework.example.member.service.MemberVO">
         INSERT INTO member (
             login_id, password, name, role, unit, position_name, hire_date, use_yn
         ) VALUES (
@@ -19,8 +19,8 @@
             parameterType="string"
             resultType="egovframework.example.member.service.MemberVO">
         SELECT
-            member_id    AS memberId,
-            login_id     AS loginId,
+            member_id     AS memberId,
+            login_id      AS loginId,
             password,
             name,
             role,
@@ -33,5 +33,68 @@
         WHERE login_id = #{loginId}
           AND use_yn = 'Y'
     </select>
+    
+    <!-- 비밀번호 변경 -->
+    <update id="updatePassword">
+        UPDATE member
+        SET password = #{password}
+        WHERE login_id = #{loginId}
+    </update>
+    
+    <!-- 전체 회원 조회 -->
+    <select id="selectAllMembers" resultType="egovframework.example.member.service.MemberVO">
+        SELECT
+            member_id     AS memberId,
+            login_id      AS loginId,
+            password,
+            name,
+            role,
+            unit,
+            position_name AS positionName,
+            hire_date     AS hireDate,
+            use_yn        AS useYn,
+            created_at    AS createdAt
+        FROM member
+        ORDER BY created_at DESC
+    </select>
+    
+    <!-- 특정 회원 조회 -->
+    <select id="selectMemberById" parameterType="int" 
+            resultType="egovframework.example.member.service.MemberVO">
+        SELECT
+            member_id     AS memberId,
+            login_id      AS loginId,
+            password,
+            name,
+            role,
+            unit,
+            position_name AS positionName,
+            hire_date     AS hireDate,
+            use_yn        AS useYn,
+            created_at    AS createdAt
+        FROM member
+        WHERE member_id = #{memberId}
+    </select>
+    
+    <!-- 회원 상태(Y/N) 업데이트 -->
+    <update id="updateUseYn">
+        UPDATE member
+        SET use_yn = #{useYn}
+        WHERE member_id = #{memberId}
+    </update>
+    
+    <!-- 회원 삭제 -->
+    <delete id="deleteMember" parameterType="int">
+        DELETE FROM member WHERE member_id = #{memberId}
+    </delete>
+    
+    <!-- MemberMapper.xml -->
+	<update id="updateMemberInfo" parameterType="egovframework.example.member.service.MemberVO">
+	    UPDATE member
+	    SET unit = #{unit},
+	        position_name = #{positionName}
+	    WHERE member_id = #{memberId}
+	</update>
+	    
 
 </mapper>

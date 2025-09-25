@@ -23,24 +23,38 @@ public class WorktimeController {
 
     /** 출근 처리 */
     @RequestMapping(value="/checkIn.do", method=RequestMethod.POST)
-    public String checkIn(HttpSession session) throws Exception {
+    public String checkIn(HttpSession session,
+                          @RequestParam(value="redirectPage", required=false, defaultValue="status") String redirectPage) 
+                          throws Exception {
         MemberVO loginUser = (MemberVO) session.getAttribute("loginUser");
         if (loginUser == null) return "redirect:/member/login.do";
 
-        int memberId = loginUser.getMemberId(); // ✅ 정수 PK 사용
-        worktimeService.checkIn(memberId);
-        return "redirect:/worktime/status.do";
+        worktimeService.checkIn(loginUser.getMemberId());
+
+        // ✅ 호출한 페이지에 맞춰서 분기
+        if ("home".equals(redirectPage)) {
+            return "redirect:/home.do";
+        } else {
+            return "redirect:/worktime/status.do";
+        }
     }
 
     /** 퇴근 처리 */
     @RequestMapping(value="/checkOut.do", method=RequestMethod.POST)
-    public String checkOut(HttpSession session) throws Exception {
+    public String checkOut(HttpSession session,
+                           @RequestParam(value="redirectPage", required=false, defaultValue="status") String redirectPage) 
+                           throws Exception {
         MemberVO loginUser = (MemberVO) session.getAttribute("loginUser");
         if (loginUser == null) return "redirect:/member/login.do";
 
-        int memberId = loginUser.getMemberId(); // ✅ 정수 PK 사용
-        worktimeService.checkOut(memberId);
-        return "redirect:/worktime/status.do";
+        worktimeService.checkOut(loginUser.getMemberId());
+
+        // ✅ 호출한 페이지에 맞춰서 분기
+        if ("home".equals(redirectPage)) {
+            return "redirect:/home.do";
+        } else {
+            return "redirect:/worktime/status.do";
+        }
     }
 
     /** 근무 현황 */    
