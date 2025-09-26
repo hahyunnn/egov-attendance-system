@@ -176,6 +176,13 @@
 		    <artifactId>spring-security-crypto</artifactId>
 		    <version>5.8.10</version> <!-- eGovFrame + Spring 버전에 맞춰서 조정 -->
 		</dependency>
+		
+		<dependency>
+		    <groupId>commons-fileupload</groupId>
+		    <artifactId>commons-fileupload</artifactId>
+		    <version>1.4</version>
+		</dependency>
+
 
 	</dependencies>
 

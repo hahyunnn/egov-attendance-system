@@ -28,7 +28,7 @@
                created_at AS createdAt,
                updated_at AS updatedAt
         FROM notice
-        WHERE notice_id = #{noticeId}
+        WHERE notice_id = #{value}
     </select>
 
     <!-- 첨부파일 목록 -->
@@ -42,7 +42,7 @@
                uploader,
                uploaded_at AS uploadedAt
         FROM notice_attachment
-        WHERE notice_id = #{noticeId}
+        WHERE notice_id = #{value}
         ORDER BY seq
     </select>
 
@@ -62,7 +62,7 @@
     <update id="updateViewCount" parameterType="int">
         UPDATE notice
         SET view_count = view_count + 1
-        WHERE notice_id = #{noticeId}
+        WHERE notice_id = #{value}
     </update>
     
     <!-- 공지사항 수정 -->
@@ -70,7 +70,6 @@
         UPDATE notice
         SET title = #{title},
             content = #{content},
-            writer = #{writer},
             updated_at = NOW()
         WHERE notice_id = #{noticeId}
     </update>
@@ -100,7 +99,7 @@
     
     <delete id="deleteNotice" parameterType="int">
 	    DELETE FROM notice
-	    WHERE notice_id = #{noticeId}
+	    WHERE notice_id = #{value}
 	</delete>
     
     <select id="selectRecentNotices" parameterType="int"

@@ -20,6 +20,7 @@ public interface NoticeService {
     void updateNotice(NoticeVO vo);
     
     void deleteAttachment(NoticeAttachmentVO vo);
+    void insertAttachment(NoticeAttachmentVO attach) throws Exception;
     
     void deleteNotice(int noticeId);
     

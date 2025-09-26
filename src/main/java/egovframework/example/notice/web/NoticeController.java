@@ -1,12 +1,16 @@
 package egovframework.example.notice.web;
 
+import java.io.File;
 import java.util.List;
+import java.util.UUID;
+
 import javax.annotation.Resource;
 import javax.servlet.http.HttpSession;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import egovframework.example.member.service.MemberVO;
 import egovframework.example.notice.service.NoticeAttachmentVO;
@@ -49,16 +53,60 @@ public class NoticeController {
 
     /** 등록 처리 */
     @PostMapping("/write.do")
-    public String write(NoticeVO vo, HttpSession session) {
+    public String write(@ModelAttribute NoticeVO vo,
+                        @RequestParam(value="files", required=false) List<MultipartFile> files,
+                        HttpSession session) throws Exception {
         MemberVO loginUser = (MemberVO) session.getAttribute("loginUser");
         if (loginUser == null || !"admin".equals(loginUser.getLoginId())) {
             return "redirect:/member/login.do";
         }
 
-        vo.setWriter("admin");  // 작성자 강제 고정
+        vo.setWriter("admin");
+
+        // 1. 공지 저장 (noticeId 생성됨)
         noticeService.insertNotice(vo);
+        int noticeId = vo.getNoticeId();
+
+        // 2. 서버 저장 경로 (외부 C드라이브 고정)
+        String uploadPath = "C:/uploads/notice";
+        File uploadDir = new File(uploadPath);
+
+        if (!uploadDir.exists()) {
+            boolean created = uploadDir.mkdirs();
+            System.out.println(created ? "업로드 경로 생성 완료: " + uploadPath
+                                       : "업로드 경로 생성 실패: " + uploadPath);
+        }
+
+        // 3. 첨부파일 저장
+        int seq = 1;
+        if (files != null) {
+            for (MultipartFile file : files) {
+                if (!file.isEmpty()) {
+                    String originalName = file.getOriginalFilename();
+                    String storedName = UUID.randomUUID() + "_" + originalName;
+                    File dest = new File(uploadDir, storedName);
+                    file.transferTo(dest);
+
+                    // 첨부파일 DB 저장
+                    NoticeAttachmentVO attach = new NoticeAttachmentVO();
+                    attach.setNoticeId(noticeId);
+                    attach.setSeq(seq++);
+                    attach.setOriginalName(originalName);
+                    attach.setStoredName(storedName);
+                    attach.setFilePath("/uploads/notice/" + storedName); // 웹에서 접근할 수 있는 경로
+                    attach.setFileSize(file.getSize());
+                    attach.setUploader("admin");
+
+                    noticeService.insertAttachment(attach);
+
+                    System.out.println("파일 저장 및 DB 반영 완료: " + dest.getAbsolutePath());
+                }
+            }
+        }
+
         return "redirect:/notice/list.do";
     }
+
 
     /** 수정 화면 */
     @GetMapping("/edit.do")
@@ -81,9 +129,13 @@ public class NoticeController {
             return "redirect:/member/login.do";
         }
 
+        // writer 강제 세팅
+        notice.setWriter(loginUser.getLoginId());  // or "admin"
+
         noticeService.updateNotice(notice);
         return "redirect:/notice/detail.do?id=" + notice.getNoticeId();
     }
+
 
     /** 첨부파일 삭제 */
     @PostMapping("/deleteFile.do")

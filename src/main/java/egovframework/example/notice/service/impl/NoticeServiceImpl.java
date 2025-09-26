@@ -73,6 +73,11 @@ public class NoticeServiceImpl implements NoticeService {
     }
     
     @Override
+    public void insertAttachment(NoticeAttachmentVO attach) throws Exception {
+        noticeMapper.insertAttachment(attach);
+    }
+    
+    @Override
     public void deleteAttachment(NoticeAttachmentVO vo) {
         // 1. DB에서 해당 파일 정보 조회
         NoticeAttachmentVO fileInfo = noticeMapper.selectSingleAttachment(vo);
