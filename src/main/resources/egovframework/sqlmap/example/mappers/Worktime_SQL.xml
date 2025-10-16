@@ -96,20 +96,23 @@
 	    ORDER BY period DESC
 	</select>
     
-	<!-- 주간 리포트 -->
-	<select id="selectWeeklyReport" parameterType="int" 
+	<!-- ✅ 주간 리포트 -->
+	<select id="selectWeeklyReport" parameterType="int"
 	        resultType="egovframework.example.worktime.service.WorktimeReportVO">
 	    SELECT 
-	        member_id      AS memberId,
-	        YEARWEEK(work_date, 1) AS period,
-	        SEC_TO_TIME(SUM(TIME_TO_SEC(total_time))) AS totalWorkTime,
-	        ROUND(AVG(TIME_TO_SEC(total_time))/3600, 2) AS avgHours,
-	        SUM(CASE WHEN TIME(check_in) <![CDATA[ > ]]> '09:00:00' THEN 1 ELSE 0 END) AS lateCount,
-	        SUM(CASE WHEN TIME(check_out) <![CDATA[ < ]]> '18:00:00' THEN 1 ELSE 0 END) AS earlyLeaveCount
-	    FROM worktime
-	    WHERE member_id = #{memberId}
-	    GROUP BY member_id, YEARWEEK(work_date, 1)
-	    ORDER BY period DESC
+	        w.member_id AS memberId,
+	        CONCAT(YEAR(MIN(w.work_date)), '년 ', LPAD(WEEK(MIN(w.work_date), 1), 2, '0'), '주차') AS period,
+	        ROUND(SUM(TIME_TO_SEC(STR_TO_DATE(w.total_time, '%H:%i:%s'))) / 3600, 2) AS totalWorkTime,
+	        ROUND(AVG(TIME_TO_SEC(STR_TO_DATE(w.total_time, '%H:%i:%s'))) / 3600, 2) AS avgHours,
+	        SUM(CASE WHEN TIME(w.check_in) <![CDATA[ > ]]> '09:00:00' THEN 1 ELSE 0 END) AS lateCount,
+	        SUM(CASE WHEN TIME(w.check_out) <![CDATA[ < ]]> '18:00:00' THEN 1 ELSE 0 END) AS earlyLeaveCount
+	    FROM worktime w
+	    WHERE w.member_id = #{memberId}
+	      AND w.total_time IS NOT NULL
+	    GROUP BY YEAR(w.work_date), WEEK(w.work_date, 1)
+	    ORDER BY YEAR(MIN(w.work_date)) DESC, WEEK(MIN(w.work_date), 1) DESC
 	</select>
-            
+
+
+	       
 </mapper>
